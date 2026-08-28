@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CloudSwipe" />
+    <meta name="description" content="Swipeable AWS DVA-C02 flashcards built from your weak areas." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>CloudSwipe</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AWS DVA-C02</p>
+          <h1>CloudSwipe</h1>
+        </div>
+        <button class="icon-button" id="openSettings" aria-label="Open settings">•••</button>
+      </header>
+
+      <section class="stats" aria-label="Study progress">
+        <div>
+          <span id="cardPosition">1 / 30</span>
+          <small>Card</small>
+        </div>
+        <div>
+          <span id="knownCount">0</span>
+          <small>Known</small>
+        </div>
+        <div>
+          <span id="repeatCount">0</span>
+          <small>Repeat</small>
+        </div>
+      </section>
+
+      <section class="deck-stage" aria-live="polite">
+        <article class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard. Tap to reveal answer.">
+          <div class="card-glow"></div>
+          <div class="card-content front" id="cardFront">
+            <div class="card-meta">
+              <span class="deck-pill" id="deckPill">Development</span>
+              <span id="cardNumber">01</span>
+            </div>
+            <div class="question-wrap">
+              <p class="prompt-label">Remember this</p>
+              <h2 id="question">Loading card…</h2>
+            </div>
+            <p class="tap-hint">Tap to reveal <span>↑ swipe for next</span></p>
+          </div>
+
+          <div class="card-content back" id="cardBack" aria-hidden="true">
+            <div class="card-meta">
+              <span class="deck-pill answer-pill">Answer</span>
+              <span id="backCardNumber">01</span>
+            </div>
+            <div class="answer-wrap">
+              <p class="answer" id="answer"></p>
+              <div class="memory-hook">
+                <small>Memory hook</small>
+                <strong id="memoryHook"></strong>
+              </div>
+            </div>
+            <p class="tap-hint">Tap to see question <span>↑ swipe for next</span></p>
+          </div>
+        </article>
+
+        <div class="swipe-toast" id="swipeToast" aria-hidden="true"></div>
+      </section>
+
+      <nav class="actions" aria-label="Card actions">
+        <button class="action-button repeat" id="markRepeat">
+          <span>↻</span>
+          Repeat
+        </button>
+        <button class="action-button reveal" id="revealAnswer">Reveal answer</button>
+        <button class="action-button known" id="markKnown">
+          <span>✓</span>
+          Know it
+        </button>
+      </nav>
+    </main>
+
+    <dialog class="settings-sheet" id="settingsDialog">
+      <form method="dialog">
+        <div class="sheet-handle"></div>
+        <div class="sheet-heading">
+          <div>
+            <p class="eyebrow">Study options</p>
+            <h2>Choose your deck</h2>
+          </div>
+          <button class="icon-button close" value="close" aria-label="Close settings">×</button>
+        </div>
+
+        <div class="segmented" id="deckFilter" role="group" aria-label="Deck filter">
+          <button type="button" data-deck="All" class="active">All</button>
+          <button type="button" data-deck="Development">Development</button>
+          <button type="button" data-deck="Troubleshooting">Troubleshooting</button>
+        </div>
+
+        <label class="switch-row">
+          <span>
+            <strong>Weak cards only</strong>
+            <small>Only cards marked Repeat</small>
+          </span>
+          <input type="checkbox" id="weakOnly" />
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Shuffle cards</strong>
+            <small>Mix the current deck</small>
+          </span>
+          <input type="checkbox" id="shuffleCards" />
+        </label>
+
+        <button type="button" class="secondary-button" id="installApp">How to install on iPhone</button>
+        <button type="button" class="danger-button" id="resetProgress">Reset study progress</button>
+      </form>
+    </dialog>
+
+    <dialog class="install-sheet" id="installDialog">
+      <form method="dialog">
+        <div class="sheet-handle"></div>
+        <p class="eyebrow">One-time setup</p>
+        <h2>Add CloudSwipe to your iPhone</h2>
+        <ol>
+          <li>Open this page in <strong>Safari</strong>.</li>
+          <li>Tap the <strong>Share</strong> button.</li>
+          <li>Choose <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong>. It will then work offline.</li>
+        </ol>
+        <button class="primary-button" value="close">Got it</button>
+      </form>
+    </dialog>
+
+    <script src="cards.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
