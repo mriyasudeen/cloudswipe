@@ -1,226 +1,98 @@
 window.CLOUDSWIPE_CARDS = [
-  {
-    id: "gsi-consistency",
-    deck: "Development",
-    question: "What consistency can a DynamoDB GSI query use?",
-    answer: "Eventually consistent reads only. A GSI query cannot request strong consistency.",
-    memory: "GSI = Global, Separate, Eventually consistent."
-  },
-  {
-    id: "gsi-capacity",
-    deck: "Development",
-    question: "Which capacity does a GSI query consume?",
-    answer: "The GSI’s own read capacity—not the base table’s RCUs.",
-    memory: "Query the index, charge the index."
-  },
-  {
-    id: "gsi-write-throttle",
-    deck: "Development",
-    question: "Can a low-capacity GSI throttle writes to the base table?",
-    answer: "Yes. If a table write updates the GSI, insufficient GSI WCUs can throttle the whole write.",
-    memory: "A weak index can block a strong table."
-  },
-  {
-    id: "stream-old",
-    deck: "Development",
-    question: "Which DynamoDB StreamViewType captures the item before a change?",
-    answer: "OLD_IMAGE captures the complete item as it appeared before modification or deletion.",
-    memory: "OLD = the before photo."
-  },
-  {
-    id: "stream-both",
-    deck: "Development",
-    question: "Which StreamViewType captures before and after?",
-    answer: "NEW_AND_OLD_IMAGES captures both complete versions of the item.",
-    memory: "Calculate a change? You need both photos."
-  },
-  {
-    id: "cloudfront-function",
-    deck: "Development",
-    question: "Cheapest edge option for a lightweight country redirect?",
-    answer: "A viewer-request CloudFront Function using CloudFront-Viewer-Country.",
-    memory: "Tiny edge logic = CloudFront Function."
-  },
-  {
-    id: "origin-failover",
-    deck: "Development",
-    question: "How does CloudFront switch from a failed primary origin?",
-    answer: "Use an origin group with primary and secondary origins, plus configured failover status codes such as 504.",
-    memory: "Origin group = primary + backup."
-  },
-  {
-    id: "origin-methods",
-    deck: "Development",
-    question: "Which request methods support CloudFront origin failover?",
-    answer: "GET, HEAD, and eligible OPTIONS requests. CloudFront does not fail over POST or PUT requests.",
-    memory: "Failover is for safe reads, not writes."
-  },
-  {
-    id: "api-proxies",
-    deck: "Development",
-    question: "AWS_PROXY or HTTP_PROXY?",
-    answer: "Lambda proxy = AWS_PROXY. A general HTTP or Elastic Beanstalk backend = HTTP_PROXY.",
-    memory: "Lambda is AWS; a website is HTTP."
-  },
-  {
-    id: "appsync-cognito",
-    deck: "Development",
-    question: "AppSync or Cognito Sync?",
-    answer: "AppSync supports shared real-time multi-user data. Cognito Sync handles one user’s data across their devices.",
-    memory: "AppSync = people share; Cognito Sync = my devices share."
-  },
-  {
-    id: "xray-subsegment",
-    deck: "Development",
-    question: "Where does X-Ray record downstream calls?",
-    answer: "Subsegments record calls to AWS services, HTTP APIs, and databases within the main segment.",
-    memory: "Main work = segment; calls it makes = subsegments."
-  },
-  {
-    id: "ecs-spread",
-    deck: "Development",
-    question: "Which ECS strategy improves Availability Zone distribution?",
-    answer: "Use spread with attribute:ecs.availability-zone.",
-    memory: "Spread = survive; binpack = save."
-  },
-  {
-    id: "lambda-reserved",
-    deck: "Development",
-    question: "What does Lambda reserved concurrency provide?",
-    answer: "It guarantees capacity for the function and also sets its maximum concurrent executions.",
-    memory: "Reserved = guaranteed and capped."
-  },
-  {
-    id: "lambda-provisioned",
-    deck: "Development",
-    question: "What is Lambda provisioned concurrency for?",
-    answer: "It keeps execution environments pre-initialized to reduce cold starts.",
-    memory: "Provisioned = pre-warmed."
-  },
-  {
-    id: "kinesis-reshard",
-    deck: "Development",
-    question: "When should you split or merge Kinesis shards?",
-    answer: "Split a hot shard to increase capacity. Merge adjacent quiet shards to reduce capacity and cost.",
-    memory: "Hot? Split. Quiet? Merge."
-  },
-  {
-    id: "elastic-data",
-    deck: "Development",
-    question: "CloudFront or DynamoDB for elastic database capacity?",
-    answer: "DynamoDB supplies elastic database capacity. CloudFront is a CDN and cache.",
-    memory: "CloudFront delivers; DynamoDB stores."
-  },
-  {
-    id: "xray-permissions",
-    deck: "Troubleshooting",
-    question: "X-Ray console user or X-Ray daemon—which policy?",
-    answer: "Console viewing needs AWSXrayReadOnlyAccess. A daemon uploading traces needs AWSXRayDaemonWriteAccess.",
-    memory: "People read; daemons write."
-  },
-  {
-    id: "beanstalk-cron",
-    deck: "Troubleshooting",
-    question: "How are scheduled Elastic Beanstalk worker tasks defined?",
-    answer: "Add cron.yaml to the application source bundle.",
-    memory: "Scheduled worker = cron.yaml."
-  },
-  {
-    id: "xray-data-types",
-    deck: "Troubleshooting",
-    question: "X-Ray annotation or metadata?",
-    answer: "Annotations are indexed and searchable. Metadata stores extra non-indexed detail.",
-    memory: "Annotation = ask/search; metadata = more detail."
-  },
-  {
-    id: "api-cache-metrics",
-    deck: "Troubleshooting",
-    question: "Why are API Gateway CacheHitCount and CacheMissCount absent?",
-    answer: "API caching is not enabled. Other API Gateway metrics can still appear normally.",
-    memory: "No cache, no cache metrics."
-  },
-  {
-    id: "api-errors",
-    deck: "Troubleshooting",
-    question: "API Gateway 502 versus 504?",
-    answer: "502 usually means an invalid Lambda proxy response. 504 means the integration timed out.",
-    memory: "502 = format; 504 = too slow."
-  },
-  {
-    id: "vpc-flow-logs",
-    deck: "Troubleshooting",
-    question: "Which service captures IP traffic through VPC network interfaces?",
-    answer: "VPC Flow Logs. CloudTrail records AWS API activity instead.",
-    memory: "Traffic flows; API actions trail."
-  },
-  {
-    id: "beanstalk-xray",
-    deck: "Troubleshooting",
-    question: "How should Elastic Beanstalk start the X-Ray daemon?",
-    answer: "Enable it through the Elastic Beanstalk console or an .ebextensions xray-daemon configuration file.",
-    memory: "Beanstalk configures; plain EC2 uses user data."
-  },
-  {
-    id: "cloudwatch-agent",
-    deck: "Troubleshooting",
-    question: "How do you collect EC2 memory, swap, disk, and process metrics?",
-    answer: "Install and configure the unified CloudWatch agent on the instance.",
-    memory: "Inside the operating system = agent."
-  },
-  {
-    id: "xray-namespace",
-    deck: "Troubleshooting",
-    question: "Which X-Ray subsegment namespace identifies downstream calls?",
-    answer: "Use aws for AWS SDK calls and remote for other downstream services.",
-    memory: "AWS stays aws; everything else is remote."
-  },
-  {
-    id: "xray-search-api",
-    deck: "Troubleshooting",
-    question: "Which X-Ray API finds trace IDs and annotations?",
-    answer: "GetTraceSummaries finds matching trace IDs and annotations. BatchGetTraces then retrieves complete traces.",
-    memory: "Summaries first, full traces second."
-  },
-  {
-    id: "lambda-vpc-internet",
-    deck: "Troubleshooting",
-    question: "A VPC-connected Lambda lost internet access. What does it need?",
-    answer: "A route through a NAT gateway or NAT instance, plus security-group outbound access.",
-    memory: "Private Lambda exits through NAT."
-  },
-  {
-    id: "kinesis-dedup",
-    deck: "Troubleshooting",
-    question: "How should a Kinesis consumer handle duplicate records?",
-    answer: "Embed a unique primary key in each record and make processing idempotent so duplicates can be detected.",
-    memory: "Retries duplicate; IDs deduplicate."
-  },
-  {
-    id: "ec2-xray-daemon",
-    deck: "Troubleshooting",
-    question: "How should an EC2 Auto Scaling group run the X-Ray daemon?",
-    answer: "Install and start the daemon from the launch template’s user-data script, with an instance role that can upload traces.",
-    memory: "New EC2 boots; user data starts the daemon."
-  },
-  {
-    id: "rds-enhanced",
-    deck: "Troubleshooting",
-    question: "How do you see per-process CPU and memory on an RDS instance?",
-    answer: "Enable RDS Enhanced Monitoring, which gathers operating-system metrics through an agent.",
-    memory: "RDS processes = Enhanced Monitoring."
-  },
-  {
-    id: "lambda-xray-env",
-    deck: "Troubleshooting",
-    question: "Which Lambda environment variables are associated with X-Ray?",
-    answer: "_X_AMZN_TRACE_ID carries trace context; AWS_XRAY_CONTEXT_MISSING configures missing-context behavior.",
-    memory: "Trace ID + missing-context rule."
-  },
-  {
-    id: "select-two",
-    deck: "Troubleshooting",
-    question: "How should you approach a Select TWO question?",
-    answer: "Judge each option independently and prove which exact requirement it satisfies before choosing it.",
-    memory: "One right answer still earns zero—prove both."
-  }
+  // Development with AWS Services
+  { id: "gsi-consistency", deck: "Development", question: "DynamoDB GSI: strong or eventual reads?", answer: "Eventually consistent only.", memory: "GSI = Eventually.", trap: "ConsistentRead=true works on tables and LSIs—not GSIs." },
+  { id: "gsi-capacity", deck: "Development", question: "A query reads a GSI. Which RCUs pay?", answer: "The GSI’s RCUs.", memory: "Query index → charge index.", trap: "The base table’s spare RCUs cannot rescue a throttled GSI query." },
+  { id: "gsi-write-throttle", deck: "Development", question: "Can an under-provisioned GSI throttle table writes?", answer: "Yes—when the write also updates that GSI.", memory: "Weak index blocks table writes.", trap: "High table WCUs do not compensate for low GSI WCUs." },
+  { id: "stream-old", deck: "Development", question: "DynamoDB Streams: need the item before deletion?", answer: "Use OLD_IMAGE.", memory: "OLD = before photo.", trap: "KEYS_ONLY gives keys, not the deleted item’s full data." },
+  { id: "stream-both", deck: "Development", question: "DynamoDB Streams: need before and after values?", answer: "Use NEW_AND_OLD_IMAGES.", memory: "Change calculation needs two photos.", trap: "NEW_IMAGE alone cannot show what changed." },
+  { id: "dynamodb-key-design", deck: "Development", question: "Best DynamoDB partition key pattern?", answer: "High-cardinality values that spread traffic evenly.", memory: "Many keys = many lanes.", trap: "A low-cardinality key creates hot partitions." },
+  { id: "dynamodb-query-scan", deck: "Development", question: "DynamoDB Query or Scan?", answer: "Query uses a partition key; Scan reads every item examined.", memory: "Query knows the address; Scan searches the building.", trap: "A filter reduces returned items—not the scan capacity already consumed." },
+  { id: "dynamodb-lsi-gsi", deck: "Development", question: "LSI versus GSI—in one line?", answer: "LSI shares the table partition key; GSI can use different keys.", memory: "LSI = Local partition. GSI = Global freedom.", trap: "LSIs are created with the table; GSIs can be added later." },
+  { id: "dynamodb-batch-unprocessed", deck: "Development", question: "BatchWriteItem returns UnprocessedItems. What next?", answer: "Retry only those items with exponential backoff and jitter.", memory: "Unprocessed ≠ failed forever.", trap: "Do not retry the entire successful batch." },
+  { id: "dynamodb-transactions", deck: "Development", question: "Need all-or-nothing writes across DynamoDB items?", answer: "Use TransactWriteItems.", memory: "Transaction = together or never.", trap: "BatchWriteItem is not atomic across the batch." },
+  { id: "dynamodb-ttl", deck: "Development", question: "How does DynamoDB TTL delete expired items?", answer: "Asynchronously, using an epoch-seconds TTL attribute.", memory: "TTL expires later—not exactly on time.", trap: "Do not depend on immediate deletion at the expiry timestamp." },
+  { id: "dynamodb-dax", deck: "Development", question: "Need microsecond DynamoDB reads with minimal code changes?", answer: "Use DynamoDB Accelerator (DAX).", memory: "DAX = DynamoDB cache.", trap: "DAX is eventually consistent by default and mainly targets read-heavy workloads." },
+  { id: "cloudfront-function", deck: "Development", question: "Lightweight redirect or header logic at CloudFront?", answer: "Use a CloudFront Function.", memory: "Tiny edge logic = Function.", trap: "Use Lambda@Edge for heavier logic or origin-facing events." },
+  { id: "origin-failover", deck: "Development", question: "How does CloudFront fail over to a backup origin?", answer: "Configure an origin group and failover status codes.", memory: "Origin group = primary + backup.", trap: "Origin Shield improves caching; it is not origin failover." },
+  { id: "origin-methods", deck: "Development", question: "Which methods can CloudFront origin failover use?", answer: "GET, HEAD, and OPTIONS.", memory: "Fail over reads—not writes.", trap: "POST, PUT, PATCH, and DELETE do not fail over." },
+  { id: "api-proxies", deck: "Development", question: "API Gateway: AWS_PROXY or HTTP_PROXY?", answer: "Lambda = AWS_PROXY. HTTP endpoint = HTTP_PROXY.", memory: "Lambda is AWS; websites are HTTP.", trap: "An Elastic Beanstalk URL is an HTTP backend." },
+  { id: "appsync-cognito", deck: "Development", question: "Shared real-time app data: AppSync or Cognito Sync?", answer: "AppSync.", memory: "AppSync = people share; Cognito Sync = my devices.", trap: "Cognito Sync is not a multi-user collaboration service." },
+  { id: "ecs-spread", deck: "Development", question: "ECS tasks must be balanced across Availability Zones.", answer: "Use spread on attribute:ecs.availability-zone.", memory: "Spread survives; binpack saves.", trap: "Binpack minimizes unused resources—it does not prioritize resilience." },
+  { id: "lambda-reserved", deck: "Development", question: "What are the two effects of Lambda reserved concurrency?", answer: "It guarantees concurrency and caps the function at that value.", memory: "Reserved = floor and ceiling.", trap: "It does not pre-initialize environments or remove cold starts." },
+  { id: "lambda-provisioned", deck: "Development", question: "Which Lambda feature reduces cold starts?", answer: "Provisioned concurrency.", memory: "Provisioned = pre-warmed.", trap: "Reserved concurrency protects capacity but does not pre-warm it." },
+  { id: "lambda-vpc-internet", deck: "Development", question: "A VPC Lambda needs outbound internet access.", answer: "Use private-subnet routing through a NAT gateway, plus outbound SG access.", memory: "Private Lambda exits through NAT.", trap: "Putting Lambda in a public subnet does not give it a public IP." },
+  { id: "lambda-invocation-errors", deck: "Development", question: "Lambda errors: synchronous versus asynchronous?", answer: "Sync returns the error; async retries and can use destinations or a DLQ.", memory: "Sync caller handles; async Lambda retries.", trap: "A DLQ does not capture failed synchronous invocations." },
+  { id: "lambda-event-source", deck: "Development", question: "Who polls SQS or Kinesis for Lambda?", answer: "A Lambda event source mapping.", memory: "Streams and queues are polled.", trap: "Kinesis processing is ordered within each shard." },
+  { id: "kinesis-reshard", deck: "Development", question: "Kinesis hot shard versus quiet shards?", answer: "Split the hot shard; merge adjacent quiet shards.", memory: "Hot split. Quiet merge.", trap: "Resharding does not delete records already in the stream." },
+  { id: "kinesis-dedup", deck: "Development", question: "How should a Kinesis consumer handle duplicates?", answer: "Use a unique record ID and make processing idempotent.", memory: "Retries duplicate; IDs deduplicate.", trap: "Kinesis delivery can be at least once, so duplicates are possible." },
+  { id: "sqs-visibility", deck: "Development", question: "What does the SQS visibility timeout do?", answer: "Temporarily hides a received message while it is processed.", memory: "Visible again if not deleted.", trap: "Set it longer than processing time or extend it during processing." },
+  { id: "sqs-fifo", deck: "Development", question: "Need ordered SQS processing and deduplication?", answer: "Use a FIFO queue with message group IDs.", memory: "FIFO = order inside each group.", trap: "Different message groups can process in parallel." },
+  { id: "sns-fanout", deck: "Development", question: "One event must reach several independent consumers.", answer: "Publish to SNS and subscribe an SQS queue per consumer.", memory: "SNS fans out; SQS buffers.", trap: "One shared SQS queue distributes messages instead of copying them." },
+  { id: "eventbridge", deck: "Development", question: "Route events by content to different targets?", answer: "Use EventBridge rules and event patterns.", memory: "EventBridge routes; SQS queues; SNS broadcasts.", trap: "A schedule is also an EventBridge use case." },
+  { id: "step-functions", deck: "Development", question: "Need visible workflow state, retries, and branching?", answer: "Use AWS Step Functions.", memory: "Step Functions orchestrates the journey.", trap: "Event choreography is looser; orchestration has a central workflow." },
+  { id: "s3-presigned", deck: "Development", question: "Let a client temporarily upload directly to private S3.", answer: "Generate a presigned URL.", memory: "Temporary signed doorway to S3.", trap: "The URL uses the signer’s permissions and expires." },
+  { id: "s3-multipart", deck: "Development", question: "Best S3 upload method for a large object?", answer: "Multipart upload.", memory: "Large file = many recoverable parts.", trap: "Abort incomplete multipart uploads to avoid storage charges." },
+  { id: "elastic-data", deck: "Development", question: "Elastic database capacity: CloudFront or DynamoDB?", answer: "DynamoDB.", memory: "CloudFront delivers; DynamoDB stores.", trap: "CloudFront is a CDN/cache, not a database." },
+
+  // Security
+  { id: "sec-user-identity-pools", deck: "Security", question: "Cognito user pool versus identity pool?", answer: "User pool authenticates users; identity pool gives temporary AWS credentials.", memory: "User pool = sign in. Identity pool = AWS access.", trap: "A user pool alone does not grant credentials to call AWS services." },
+  { id: "sec-task-roles", deck: "Security", question: "ECS task role versus execution role?", answer: "Task role is for app calls; execution role pulls images and writes logs.", memory: "App uses task; ECS startup uses execution.", trap: "S3 access from container code belongs on the task role." },
+  { id: "sec-temp-creds", deck: "Security", question: "Best credentials for code running on AWS?", answer: "Temporary credentials from an IAM role.", memory: "Roles rotate; access keys linger.", trap: "Never hard-code long-term access keys in source code." },
+  { id: "sec-explicit-deny", deck: "Security", question: "Which IAM decision always wins?", answer: "An explicit Deny.", memory: "Deny beats Allow.", trap: "No Allow means implicit deny; explicit Deny overrides every Allow." },
+  { id: "sec-policy-types", deck: "Security", question: "Identity policy versus resource policy?", answer: "Identity policy attaches to a principal; resource policy attaches to a resource.", memory: "Who can act versus who can enter.", trap: "Cross-account access commonly needs trust on both sides." },
+  { id: "sec-sts-assume", deck: "Security", question: "Need temporary cross-account AWS access?", answer: "Call STS AssumeRole.", memory: "Assume role = borrow permissions temporarily.", trap: "The target role trust policy must trust the caller." },
+  { id: "sec-api-authorizers", deck: "Security", question: "API Gateway authorizer choices?", answer: "Cognito/JWT for tokens; Lambda authorizer for custom logic; IAM for SigV4.", memory: "Token, custom, or signed AWS request.", trap: "Authentication proves identity; authorization decides allowed actions." },
+  { id: "sec-sigv4", deck: "Security", question: "How are authenticated AWS API requests signed?", answer: "AWS Signature Version 4 (SigV4).", memory: "SigV4 signs request details with temporary credentials.", trap: "HTTPS encrypts transport; SigV4 authenticates the AWS request." },
+  { id: "sec-kms-envelope", deck: "Security", question: "What is KMS envelope encryption?", answer: "Encrypt data locally with a data key; encrypt that key with a KMS key.", memory: "Big data gets small key; KMS protects small key.", trap: "KMS is not intended to encrypt large application payloads directly." },
+  { id: "sec-kms-no-plaintext", deck: "Security", question: "Generate an encrypted data key without returning plaintext?", answer: "GenerateDataKeyWithoutPlaintext.", memory: "The operation name says exactly what is missing.", trap: "GenerateDataKey returns both plaintext and encrypted copies." },
+  { id: "sec-kms-policy", deck: "Security", question: "What primarily controls access to a KMS key?", answer: "The KMS key policy, together with allowed IAM permissions or grants.", memory: "KMS key policy opens the door.", trap: "An IAM Allow alone may be insufficient if the key policy does not enable it." },
+  { id: "sec-kms-rotation", deck: "Security", question: "What happens when a KMS key rotates?", answer: "New data uses new key material; old material remains for decryption.", memory: "Rotate forward, decrypt backward.", trap: "Rotation does not automatically re-encrypt existing ciphertext." },
+  { id: "sec-s3-encryption", deck: "Security", question: "SSE-S3 versus SSE-KMS?", answer: "SSE-S3 uses S3-managed keys; SSE-KMS adds KMS control and auditability.", memory: "KMS = more control and logs.", trap: "SSE-KMS also requires permission to use the KMS key." },
+  { id: "sec-client-server-encryption", deck: "Security", question: "Client-side versus server-side encryption?", answer: "Client encrypts before upload; server encrypts after receiving the data.", memory: "Who encrypts first tells the name.", trap: "TLS protects data in transit, not necessarily at rest." },
+  { id: "sec-secrets", deck: "Security", question: "Best managed store for database passwords?", answer: "AWS Secrets Manager.", memory: "Secrets Manager = secrets plus rotation.", trap: "Do not store credentials directly in code or plaintext environment files." },
+  { id: "sec-secret-rotation", deck: "Security", question: "How does Secrets Manager rotate a secret?", answer: "On a schedule using a managed rotation function or Lambda rotation function.", memory: "Secret changes; application reads current value.", trap: "Applications should retrieve secrets at runtime and handle rotation." },
+  { id: "sec-parameter-store", deck: "Security", question: "Configuration value or rotating database credential?", answer: "Parameter Store for configuration; Secrets Manager for managed secret rotation.", memory: "Parameters configure; Secrets rotate.", trap: "SecureString encrypts a parameter but does not equal automatic rotation." },
+  { id: "sec-lambda-env", deck: "Security", question: "How should Lambda environment secrets be protected?", answer: "Use KMS encryption helpers or, preferably, retrieve secrets from a secret store.", memory: "Reference secrets—do not bake them in.", trap: "Avoid logging environment variables containing sensitive data." },
+  { id: "sec-cloudfront-oac", deck: "Security", question: "Keep an S3 origin private behind CloudFront.", answer: "Use Origin Access Control (OAC) and an S3 bucket policy.", memory: "Only CloudFront gets the bucket key.", trap: "Do not make the S3 bucket public." },
+  { id: "sec-tls-acm", deck: "Security", question: "Managed TLS certificates for AWS endpoints?", answer: "Use AWS Certificate Manager (ACM).", memory: "ACM manages certificates.", trap: "A CloudFront certificate must be requested or imported in us-east-1." },
+
+  // Deployment
+  { id: "dep-sam-flow", deck: "Deployment", question: "AWS SAM deployment flow?", answer: "sam build, then sam deploy.", memory: "Build prepares; deploy ships.", trap: "CloudFormation package uploads local artifacts; deploy creates or updates the stack." },
+  { id: "dep-cfn-changeset", deck: "Deployment", question: "Preview CloudFormation changes before execution.", answer: "Create a change set.", memory: "Change set = deployment preview.", trap: "Creating a change set does not apply it until you execute it." },
+  { id: "dep-cfn-rollback", deck: "Deployment", question: "A CloudFormation stack update fails. Default result?", answer: "CloudFormation rolls back to the last known working state.", memory: "Failed update walks backward.", trap: "Inspect stack events to find the first failed resource." },
+  { id: "dep-lambda-version-alias", deck: "Deployment", question: "Lambda version versus alias?", answer: "Version is immutable code/config; alias is a movable name pointing to a version.", memory: "Version freezes; alias points.", trap: "$LATEST is mutable and cannot be the secondary version in weighted routing." },
+  { id: "dep-weighted-alias", deck: "Deployment", question: "Send a small percentage to a new Lambda version.", answer: "Use weighted routing on a Lambda alias.", memory: "Alias splits traffic.", trap: "Use versions behind the alias—not two separate function names." },
+  { id: "dep-codedeploy-strategies", deck: "Deployment", question: "CodeDeploy Lambda traffic strategies?", answer: "All-at-once, linear, or canary.", memory: "All now, steps, or sample first.", trap: "Canary exposes a small percentage before shifting the remainder." },
+  { id: "dep-codedeploy-hooks", deck: "Deployment", question: "Validate Lambda before and after traffic shifting.", answer: "Use CodeDeploy BeforeAllowTraffic and AfterAllowTraffic hooks.", memory: "Hooks guard the traffic gate.", trap: "A failing hook can stop and roll back the deployment." },
+  { id: "dep-code-services", deck: "Deployment", question: "CodeBuild, CodeDeploy, or CodePipeline?", answer: "Build compiles/tests; Deploy releases; Pipeline orchestrates stages.", memory: "Build it, deploy it, pipeline connects it.", trap: "CodePipeline does not itself compile application code." },
+  { id: "dep-codepipeline-artifacts", deck: "Deployment", question: "How do CodePipeline stages pass build output?", answer: "Through input and output artifacts, commonly stored in S3.", memory: "Stages exchange artifacts.", trap: "Declare matching artifact names between producing and consuming actions." },
+  { id: "dep-eb-strategies", deck: "Deployment", question: "Elastic Beanstalk safest no-downtime deployment?", answer: "Immutable or blue/green, depending on rollback and environment needs.", memory: "New fleet first = safer.", trap: "All-at-once is fastest but causes downtime and has the highest risk." },
+  { id: "dep-eb-config", deck: "Deployment", question: "Where do Elastic Beanstalk environment customizations go?", answer: "In .ebextensions configuration files inside the source bundle.", memory: ".ebextensions extends the environment.", trap: "Use valid YAML or JSON and keep the directory name exact." },
+  { id: "beanstalk-cron", deck: "Deployment", question: "Elastic Beanstalk worker scheduled task file?", answer: "cron.yaml.", memory: "Scheduled worker = cron.yaml.", trap: "It belongs in the application source bundle." },
+  { id: "dep-api-stages", deck: "Deployment", question: "API Gateway dev, test, and prod environments?", answer: "Use stages, with stage variables where appropriate.", memory: "One API, several stages.", trap: "After changing a REST API, deploy it to the target stage." },
+  { id: "dep-api-canary", deck: "Deployment", question: "Test a small percentage of API Gateway traffic?", answer: "Use a stage canary deployment.", memory: "Canary samples production traffic.", trap: "Canary settings can override stage variables." },
+  { id: "dep-appconfig", deck: "Deployment", question: "Release configuration separately from code with validation?", answer: "Use AWS AppConfig.", memory: "Config changes without code deployment.", trap: "Validators and deployment strategies reduce bad-configuration risk." },
+  { id: "dep-sam-local", deck: "Deployment", question: "Run and test SAM Lambda functions locally.", answer: "Use sam local invoke or sam local start-api.", memory: "SAM local simulates before cloud deployment.", trap: "Local emulation is useful but does not replace integration testing in AWS." },
+  { id: "dep-lambda-package", deck: "Deployment", question: "Lambda deployment package must contain what?", answer: "Handler code and all dependencies not supplied by the runtime or a layer.", memory: "Ship everything your handler imports.", trap: "Place the handler at the expected root path inside a ZIP package." },
+  { id: "dep-container-tag-digest", deck: "Deployment", question: "Container tag versus image digest?", answer: "A tag can move; a digest identifies immutable image content.", memory: "Tag is a label; digest is a fingerprint.", trap: "Use digests when a deployment must use exact approved bytes." },
+
+  // Troubleshooting and Optimization
+  { id: "xray-subsegment", deck: "Troubleshooting", question: "Where does X-Ray record downstream calls?", answer: "In subsegments inside the service segment.", memory: "Main work = segment; child calls = subsegments.", trap: "The trace header carries context—it does not record call timing." },
+  { id: "xray-permissions", deck: "Troubleshooting", question: "X-Ray viewer versus daemon permissions?", answer: "Viewer reads; daemon needs AWSXRayDaemonWriteAccess.", memory: "People read; daemons write.", trap: "Read-only access cannot upload segments." },
+  { id: "xray-data-types", deck: "Troubleshooting", question: "X-Ray annotation versus metadata?", answer: "Annotations are indexed/searchable; metadata is extra non-indexed detail.", memory: "Annotation = ask. Metadata = more.", trap: "Put high-cardinality debug detail in metadata, not annotations." },
+  { id: "api-cache-metrics", deck: "Troubleshooting", question: "CacheHitCount and CacheMissCount are missing. Why?", answer: "API Gateway caching is not enabled.", memory: "No cache, no cache metrics.", trap: "Other API metrics can still appear normally." },
+  { id: "api-errors", deck: "Troubleshooting", question: "API Gateway 502 versus 504?", answer: "502 = invalid backend response; 504 = integration timeout.", memory: "502 format. 504 slow.", trap: "Lambda proxy responses need the expected statusCode/body structure." },
+  { id: "vpc-flow-logs", deck: "Troubleshooting", question: "Inspect accepted or rejected VPC network traffic.", answer: "Use VPC Flow Logs.", memory: "Traffic flows; API actions trail.", trap: "CloudTrail records AWS API activity—not packets or connections." },
+  { id: "beanstalk-xray", deck: "Troubleshooting", question: "Enable the X-Ray daemon on Elastic Beanstalk.", answer: "Use the Beanstalk setting or an .ebextensions configuration.", memory: "Beanstalk manages its daemon.", trap: "Plain EC2 commonly installs and starts the daemon through user data." },
+  { id: "cloudwatch-agent", deck: "Troubleshooting", question: "Need EC2 memory, swap, disk, or process metrics?", answer: "Install the unified CloudWatch agent.", memory: "Inside the OS = agent.", trap: "EC2 detailed monitoring does not add guest OS memory metrics." },
+  { id: "xray-namespace", deck: "Troubleshooting", question: "X-Ray subsegment namespace for downstream calls?", answer: "aws for AWS SDK calls; remote for other services.", memory: "AWS stays aws; outside is remote.", trap: "Namespace helps X-Ray classify the downstream node." },
+  { id: "xray-search-api", deck: "Troubleshooting", question: "Find trace IDs, then retrieve full traces.", answer: "GetTraceSummaries, then BatchGetTraces.", memory: "Summaries first; full traces second.", trap: "BatchGetTraces needs trace IDs, so it cannot come first." },
+  { id: "ec2-xray-daemon", deck: "Troubleshooting", question: "Start X-Ray daemon on every new Auto Scaling EC2 instance.", answer: "Install/start it in launch-template user data and attach a write-capable role.", memory: "Boot script starts the daemon.", trap: "The daemon still needs permission to upload traces." },
+  { id: "rds-enhanced", deck: "Troubleshooting", question: "Need per-process CPU and memory for RDS?", answer: "Enable RDS Enhanced Monitoring.", memory: "RDS processes = Enhanced Monitoring.", trap: "CloudWatch database metrics do not provide the same OS process detail." },
+  { id: "lambda-xray-env", deck: "Troubleshooting", question: "Lambda X-Ray environment variables?", answer: "_X_AMZN_TRACE_ID carries context; AWS_XRAY_CONTEXT_MISSING sets missing-context behavior.", memory: "Trace ID plus missing-context rule.", trap: "These are supplied or used by tracing—not normal application configuration." },
+  { id: "logs-insights", deck: "Troubleshooting", question: "Search and aggregate fields across CloudWatch logs quickly.", answer: "Use CloudWatch Logs Insights.", memory: "Insights queries logs.", trap: "Metric filters create metrics from matching events; they are not ad hoc queries." },
+  { id: "emf-custom-metrics", deck: "Troubleshooting", question: "Emit logs and custom CloudWatch metrics together.", answer: "Use CloudWatch Embedded Metric Format (EMF).", memory: "Structured log becomes metric.", trap: "Avoid excessive high-cardinality metric dimensions because they create many metrics." },
+
+  // Exam technique
+  { id: "select-two", deck: "Exam Tips", question: "How do you stop losing Select TWO questions?", answer: "Prove each choice independently against an exact requirement.", memory: "Two proofs—not one answer plus a guess.", trap: "One correct selection still earns zero if the second is wrong." }
 ];

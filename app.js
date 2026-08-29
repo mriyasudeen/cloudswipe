@@ -12,6 +12,7 @@
     question: document.querySelector("#question"),
     answer: document.querySelector("#answer"),
     memoryHook: document.querySelector("#memoryHook"),
+    examTrap: document.querySelector("#examTrap"),
     cardPosition: document.querySelector("#cardPosition"),
     knownCount: document.querySelector("#knownCount"),
     repeatCount: document.querySelector("#repeatCount"),
@@ -96,13 +97,21 @@
     elements.flashcard.classList.remove("flipped", "slide-up", "slide-down");
     elements.cardBack.setAttribute("aria-hidden", "true");
     elements.cardFront.setAttribute("aria-hidden", "false");
+    const deckColors = {
+      Development: "var(--cyan)",
+      Security: "var(--green)",
+      Deployment: "var(--blue)",
+      Troubleshooting: "var(--amber)",
+      "Exam Tips": "var(--red)"
+    };
     elements.deckPill.textContent = card.deck;
-    elements.deckPill.style.color = card.deck === "Development" ? "var(--cyan)" : "var(--amber)";
+    elements.deckPill.style.color = deckColors[card.deck] || "var(--cyan)";
     elements.cardNumber.textContent = String(activeIndex + 1).padStart(2, "0");
     elements.backCardNumber.textContent = String(activeIndex + 1).padStart(2, "0");
     elements.question.textContent = card.question;
     elements.answer.textContent = card.answer;
     elements.memoryHook.textContent = card.memory;
+    elements.examTrap.textContent = card.trap || "";
     elements.cardPosition.textContent = `${activeIndex + 1} / ${activeCards.length}`;
     elements.revealAnswer.textContent = "Reveal answer";
     elements.flashcard.setAttribute("aria-label", `${card.deck} flashcard. Tap to reveal answer.`);

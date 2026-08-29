@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#07111f" />
+    <meta name="theme-color" content="#050607" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="CloudSwipe" />
-    <meta name="description" content="Swipeable AWS DVA-C02 flashcards built from your weak areas." />
+    <meta name="description" content="Easy-to-remember AWS DVA-C02 exam essentials and weak-area flashcards." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="icon" href="icons/icon-192.png" />
@@ -48,7 +48,7 @@
               <span id="cardNumber">01</span>
             </div>
             <div class="question-wrap">
-              <p class="prompt-label">Remember this</p>
+            <p class="prompt-label">Quick recall</p>
               <h2 id="question">Loading card…</h2>
             </div>
             <p class="tap-hint">Tap to reveal <span>↑ swipe for next</span></p>
@@ -60,10 +60,17 @@
               <span id="backCardNumber">01</span>
             </div>
             <div class="answer-wrap">
-              <p class="answer" id="answer"></p>
+              <div class="answer-rule">
+                <small>The rule</small>
+                <p class="answer" id="answer"></p>
+              </div>
               <div class="memory-hook">
                 <small>Memory hook</small>
                 <strong id="memoryHook"></strong>
+              </div>
+              <div class="exam-trap">
+                <small>Exam trap</small>
+                <strong id="examTrap"></strong>
               </div>
             </div>
             <p class="tap-hint">Tap to see question <span>↑ swipe for next</span></p>
@@ -92,7 +99,7 @@
         <div class="sheet-heading">
           <div>
             <p class="eyebrow">Study options</p>
-            <h2>Choose your deck</h2>
+            <h2>Choose an exam area</h2>
           </div>
           <button class="icon-button close" value="close" aria-label="Close settings">×</button>
         </div>
@@ -100,7 +107,10 @@
         <div class="segmented" id="deckFilter" role="group" aria-label="Deck filter">
           <button type="button" data-deck="All" class="active">All</button>
           <button type="button" data-deck="Development">Development</button>
+          <button type="button" data-deck="Security">Security</button>
+          <button type="button" data-deck="Deployment">Deployment</button>
           <button type="button" data-deck="Troubleshooting">Troubleshooting</button>
+          <button type="button" data-deck="Exam Tips">Exam Tips</button>
         </div>
 
         <label class="switch-row">

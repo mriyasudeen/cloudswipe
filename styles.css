@@ -1,16 +1,16 @@
 :root {
   color-scheme: dark;
-  --bg: #07111f;
-  --surface: #0d1a2b;
-  --surface-soft: #13243a;
-  --line: rgba(255, 255, 255, 0.1);
-  --text: #f7fbff;
-  --muted: #8ea2ba;
-  --blue: #4fa3ff;
-  --cyan: #61e6ff;
-  --green: #62e7a2;
-  --amber: #ffca6a;
-  --red: #ff7d8b;
+  --bg: #050607;
+  --surface: #0d0f12;
+  --surface-soft: #15181c;
+  --line: rgba(255, 255, 255, 0.075);
+  --text: #e7ebef;
+  --muted: #858d97;
+  --blue: #77a7e8;
+  --cyan: #73bdc8;
+  --green: #79c097;
+  --amber: #cfae70;
+  --red: #cf828c;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
@@ -33,8 +33,8 @@ body {
 body {
   min-height: 100dvh;
   background:
-    radial-gradient(circle at 10% 0%, rgba(79, 163, 255, 0.16), transparent 34%),
-    radial-gradient(circle at 100% 70%, rgba(97, 230, 255, 0.08), transparent 32%),
+    radial-gradient(circle at 10% 0%, rgba(99, 121, 145, 0.09), transparent 35%),
+    radial-gradient(circle at 100% 72%, rgba(83, 103, 113, 0.05), transparent 34%),
     var(--bg);
   overscroll-behavior: none;
   touch-action: pan-x;
@@ -111,7 +111,7 @@ button {
   grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(13, 26, 43, 0.72);
+  background: rgba(13, 15, 18, 0.86);
   backdrop-filter: blur(16px);
 }
 
@@ -149,13 +149,13 @@ button {
   height: 100%;
   min-height: 390px;
   overflow: hidden;
-  border: 1px solid rgba(97, 230, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.085);
   border-radius: 30px;
   outline: none;
   background:
-    linear-gradient(155deg, rgba(25, 48, 78, 0.98), rgba(9, 21, 36, 0.98) 62%),
+    linear-gradient(155deg, rgba(21, 24, 29, 0.99), rgba(8, 10, 12, 0.99) 66%),
     var(--surface);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
   cursor: pointer;
   user-select: none;
   transform-style: preserve-3d;
@@ -191,7 +191,7 @@ button {
   width: 260px;
   height: 260px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(79, 163, 255, 0.24), transparent 66%);
+  background: radial-gradient(circle, rgba(112, 143, 161, 0.11), transparent 68%);
   pointer-events: none;
 }
 
@@ -219,16 +219,16 @@ button {
 
 .deck-pill {
   padding: 7px 10px;
-  border: 1px solid rgba(97, 230, 255, 0.18);
+  border: 1px solid rgba(115, 189, 200, 0.15);
   border-radius: 999px;
-  background: rgba(97, 230, 255, 0.08);
+  background: rgba(115, 189, 200, 0.065);
   color: var(--cyan);
   letter-spacing: 0;
 }
 
 .answer-pill {
-  border-color: rgba(98, 231, 162, 0.2);
-  background: rgba(98, 231, 162, 0.1);
+  border-color: rgba(121, 192, 151, 0.18);
+  background: rgba(121, 192, 151, 0.075);
   color: var(--green);
 }
 
@@ -256,36 +256,61 @@ button {
 }
 
 .answer-wrap {
-  gap: 24px;
+  gap: 13px;
 }
 
 .answer {
   margin: 0;
-  font-size: clamp(21px, 5.4vw, 29px);
+  font-size: clamp(19px, 4.8vw, 26px);
   font-weight: 750;
-  line-height: 1.3;
+  line-height: 1.24;
   letter-spacing: -0.025em;
 }
 
-.memory-hook {
+.answer-rule,
+.memory-hook,
+.exam-trap {
   display: grid;
   gap: 6px;
-  padding: 16px;
-  border: 1px solid rgba(255, 202, 106, 0.2);
-  border-radius: 18px;
-  background: rgba(255, 202, 106, 0.08);
+  padding: 13px 14px;
+  border-radius: 16px;
 }
 
-.memory-hook small {
-  color: var(--amber);
+.answer-rule {
+  padding: 0;
+}
+
+.memory-hook {
+  border: 1px solid rgba(207, 174, 112, 0.17);
+  background: rgba(207, 174, 112, 0.065);
+}
+
+.answer-rule small,
+.memory-hook small,
+.exam-trap small {
+  color: var(--green);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.memory-hook strong {
-  font-size: 18px;
+.memory-hook small {
+  color: var(--amber);
+}
+
+.memory-hook strong,
+.exam-trap strong {
+  font-size: 15px;
   line-height: 1.35;
+}
+
+.exam-trap {
+  border: 1px solid rgba(207, 130, 140, 0.16);
+  background: rgba(207, 130, 140, 0.055);
+}
+
+.exam-trap small {
+  color: var(--red);
 }
 
 .tap-hint {
@@ -337,9 +362,9 @@ button {
 .action-button.reveal {
   flex: 1;
   border-color: rgba(79, 163, 255, 0.35);
-  background: linear-gradient(135deg, #1979db, #3d9cff);
-  color: white;
-  box-shadow: 0 10px 28px rgba(24, 120, 219, 0.25);
+  background: linear-gradient(135deg, #345f91, #4f79a8);
+  color: #f3f6f9;
+  box-shadow: 0 9px 24px rgba(22, 48, 77, 0.28);
 }
 
 .swipe-toast {
@@ -370,7 +395,7 @@ dialog {
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 28px 28px 0 0;
-  background: #0c1929;
+  background: #0c0e11;
   color: var(--text);
   box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.5);
 }
@@ -400,7 +425,7 @@ dialog form {
 
 .segmented {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 4px;
   padding: 4px;
   border-radius: 14px;
@@ -498,6 +523,20 @@ dialog form {
 
   .card-content {
     padding: 20px;
+  }
+
+  .answer-wrap {
+    gap: 9px;
+  }
+
+  .answer-rule,
+  .memory-hook,
+  .exam-trap {
+    padding: 9px 11px;
+  }
+
+  .answer-rule {
+    padding: 0;
   }
 }
 

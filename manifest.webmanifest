@@ -1,13 +1,13 @@
 {
   "name": "CloudSwipe AWS Flashcards",
   "short_name": "CloudSwipe",
-  "description": "Swipeable AWS DVA-C02 flashcards built from your weak areas.",
+  "description": "Easy-to-remember AWS DVA-C02 exam essentials and weak-area flashcards.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
+  "background_color": "#050607",
+  "theme_color": "#050607",
   "icons": [
     {
       "src": "icons/icon-192.png",
