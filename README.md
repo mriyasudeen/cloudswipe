@@ -6,7 +6,8 @@ CloudSwipe is a phone-first, offline AWS DVA-C02 flashcard PWA. It combines conc
 
 - Full-screen vertical swipe cards
 - OLED-black eye-comfort theme with reduced glare
-- Tap to reveal a short rule, memory hook, and common exam trap
+- One-screen sticky notes: topic, key point, memory hook, and exam trap are visible immediately
+- Swipe to continue; no answer-reveal taps required
 - Development, Security, Deployment, Troubleshooting, Exam Tips, and combined decks
 - Known, Repeat, weak-only, and shuffle modes
 - Progress saved locally on the phone

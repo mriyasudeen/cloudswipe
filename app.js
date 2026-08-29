@@ -4,11 +4,8 @@
 
   const elements = {
     flashcard: document.querySelector("#flashcard"),
-    cardFront: document.querySelector("#cardFront"),
-    cardBack: document.querySelector("#cardBack"),
     deckPill: document.querySelector("#deckPill"),
     cardNumber: document.querySelector("#cardNumber"),
-    backCardNumber: document.querySelector("#backCardNumber"),
     question: document.querySelector("#question"),
     answer: document.querySelector("#answer"),
     memoryHook: document.querySelector("#memoryHook"),
@@ -16,7 +13,7 @@
     cardPosition: document.querySelector("#cardPosition"),
     knownCount: document.querySelector("#knownCount"),
     repeatCount: document.querySelector("#repeatCount"),
-    revealAnswer: document.querySelector("#revealAnswer"),
+    nextCard: document.querySelector("#nextCard"),
     markRepeat: document.querySelector("#markRepeat"),
     markKnown: document.querySelector("#markKnown"),
     swipeToast: document.querySelector("#swipeToast"),
@@ -41,10 +38,8 @@
   let state = loadState();
   let activeCards = [];
   let activeIndex = 0;
-  let revealed = false;
   let touchStartY = 0;
   let touchStartX = 0;
-  let pointerMoved = false;
   let deferredInstallPrompt = null;
 
   function loadState() {
@@ -93,10 +88,7 @@
     const card = currentCard();
     if (!card) return;
 
-    revealed = false;
-    elements.flashcard.classList.remove("flipped", "slide-up", "slide-down");
-    elements.cardBack.setAttribute("aria-hidden", "true");
-    elements.cardFront.setAttribute("aria-hidden", "false");
+    elements.flashcard.classList.remove("slide-up", "slide-down");
     const deckColors = {
       Development: "var(--cyan)",
       Security: "var(--green)",
@@ -107,14 +99,12 @@
     elements.deckPill.textContent = card.deck;
     elements.deckPill.style.color = deckColors[card.deck] || "var(--cyan)";
     elements.cardNumber.textContent = String(activeIndex + 1).padStart(2, "0");
-    elements.backCardNumber.textContent = String(activeIndex + 1).padStart(2, "0");
     elements.question.textContent = card.question;
     elements.answer.textContent = card.answer;
     elements.memoryHook.textContent = card.memory;
     elements.examTrap.textContent = card.trap || "";
     elements.cardPosition.textContent = `${activeIndex + 1} / ${activeCards.length}`;
-    elements.revealAnswer.textContent = "Reveal answer";
-    elements.flashcard.setAttribute("aria-label", `${card.deck} flashcard. Tap to reveal answer.`);
+    elements.flashcard.setAttribute("aria-label", `${card.deck}. ${card.question} ${card.answer} ${card.memory}`);
     updateStats();
   }
 
@@ -122,15 +112,6 @@
     const statusValues = Object.values(state.statuses);
     elements.knownCount.textContent = statusValues.filter(value => value === "known").length;
     elements.repeatCount.textContent = statusValues.filter(value => value === "repeat").length;
-  }
-
-  function toggleReveal(force) {
-    revealed = typeof force === "boolean" ? force : !revealed;
-    elements.flashcard.classList.toggle("flipped", revealed);
-    elements.cardBack.setAttribute("aria-hidden", String(!revealed));
-    elements.cardFront.setAttribute("aria-hidden", String(revealed));
-    elements.revealAnswer.textContent = revealed ? "Show question" : "Reveal answer";
-    elements.flashcard.setAttribute("aria-label", revealed ? "Answer shown. Tap to see the question." : "Flashcard. Tap to reveal answer.");
   }
 
   function moveCard(direction) {
@@ -177,16 +158,7 @@
     });
   }
 
-  elements.flashcard.addEventListener("click", () => {
-    if (!pointerMoved) toggleReveal();
-    pointerMoved = false;
-  });
-
   elements.flashcard.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      toggleReveal();
-    }
     if (event.key === "ArrowUp") moveCard(1);
     if (event.key === "ArrowDown") moveCard(-1);
   });
@@ -195,7 +167,6 @@
     const touch = event.changedTouches[0];
     touchStartY = touch.clientY;
     touchStartX = touch.clientX;
-    pointerMoved = false;
   }, { passive: true });
 
   elements.flashcard.addEventListener("touchend", event => {
@@ -204,12 +175,11 @@
     const deltaX = touch.clientX - touchStartX;
 
     if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX)) {
-      pointerMoved = true;
       moveCard(deltaY < 0 ? 1 : -1);
     }
   }, { passive: true });
 
-  elements.revealAnswer.addEventListener("click", () => toggleReveal());
+  elements.nextCard.addEventListener("click", () => moveCard(1));
   elements.markRepeat.addEventListener("click", () => markCard("repeat"));
   elements.markKnown.addEventListener("click", () => markCard("known"));
 

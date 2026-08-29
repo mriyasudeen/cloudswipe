@@ -140,7 +140,6 @@ button {
 .deck-stage {
   position: relative;
   min-height: 0;
-  perspective: 1200px;
 }
 
 .flashcard {
@@ -156,9 +155,8 @@ button {
     linear-gradient(155deg, rgba(21, 24, 29, 0.99), rgba(8, 10, 12, 0.99) 66%),
     var(--surface);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
-  cursor: pointer;
+  cursor: default;
   user-select: none;
-  transform-style: preserve-3d;
   transition: transform 280ms cubic-bezier(0.22, 0.8, 0.28, 1), opacity 240ms ease;
 }
 
@@ -170,18 +168,6 @@ button {
 .flashcard.slide-down {
   opacity: 0;
   transform: translateY(34px) scale(0.97);
-}
-
-.flashcard.flipped .front {
-  opacity: 0;
-  transform: rotateY(-7deg) scale(0.985);
-  pointer-events: none;
-}
-
-.flashcard.flipped .back {
-  opacity: 1;
-  transform: rotateY(0) scale(1);
-  pointer-events: auto;
 }
 
 .card-glow {
@@ -202,12 +188,6 @@ button {
   flex-direction: column;
   padding: 24px;
   transition: opacity 220ms ease, transform 260ms ease;
-}
-
-.card-content.back {
-  opacity: 0;
-  transform: rotateY(7deg) scale(0.985);
-  pointer-events: none;
 }
 
 .card-meta {
@@ -232,10 +212,10 @@ button {
   color: var(--green);
 }
 
-.question-wrap,
-.answer-wrap {
+.sticky-wrap {
   display: grid;
   align-content: center;
+  gap: 12px;
   flex: 1;
 }
 
@@ -248,15 +228,12 @@ button {
   text-transform: uppercase;
 }
 
-.question-wrap h2 {
+.sticky-wrap h2 {
   margin: 0;
-  font-size: clamp(27px, 7vw, 38px);
-  line-height: 1.13;
-  letter-spacing: -0.045em;
-}
-
-.answer-wrap {
-  gap: 13px;
+  color: #c9d0d7;
+  font-size: clamp(18px, 4.7vw, 24px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
 }
 
 .answer {
@@ -277,7 +254,8 @@ button {
 }
 
 .answer-rule {
-  padding: 0;
+  border: 1px solid rgba(121, 192, 151, 0.16);
+  background: rgba(121, 192, 151, 0.06);
 }
 
 .memory-hook {
@@ -359,7 +337,7 @@ button {
   color: var(--green);
 }
 
-.action-button.reveal {
+.action-button.next {
   flex: 1;
   border-color: rgba(79, 163, 255, 0.35);
   background: linear-gradient(135deg, #345f91, #4f79a8);
@@ -525,7 +503,7 @@ dialog form {
     padding: 20px;
   }
 
-  .answer-wrap {
+  .sticky-wrap {
     gap: 9px;
   }
 
