@@ -90,6 +90,8 @@
 
     elements.flashcard.classList.remove("slide-up", "slide-down");
     const deckColors = {
+      "Full Mock 65": "var(--green)",
+      "Rapid Review": "var(--purple)",
       Development: "var(--cyan)",
       Security: "var(--green)",
       Deployment: "var(--blue)",

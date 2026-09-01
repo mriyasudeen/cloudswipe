@@ -1,4 +1,4 @@
-const CACHE_NAME = "cloudswipe-v4";
+const CACHE_NAME = "cloudswipe-v6";
 const APP_ASSETS = [
   "./",
   "./index.html",
